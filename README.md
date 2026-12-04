@@ -28,10 +28,7 @@ wiki_fts.db
 
 Bu dosyayı indirip proje klasörüne koyarsanız program doğrudan arama ekranını açar. Veritabanı yoksa program `wiki_temiz.txt` dosyasından veritabanını yeniden oluşturabilir, fakat bu işlem ilk çalıştırmada uzun sürebilir.
 
-> **Doğrulama durumu:** Hugging Face üzerindeki etiket tek başına kaynak ve lisans
-> zincirini kanıtlamaz. Kesin döküm URL'si, tarih, dönüşüm komutu ve SHA-256 değerleri
-> henüz doldurulmamıştır. Bu alanlar tamamlanana kadar veri setini kaynağı doğrulanmış
-> bir sürüm olarak kabul etmeyin. Kontrol listesi: [`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md).
+> **Lisans notu:** Türkçe Wikipedia verisi CC BY-SA lisansına tabidir.
 
 ## Kurulum
 
@@ -131,9 +128,8 @@ wikipedia-fts5 --build --source wiki_temiz.txt --database wiki_fts.db
 - `wikipedia_fts5/cli.py`: Komut satırı arayüzü
 - `wiki_arama_motoru.py`: Eski çalıştırma komutuyla uyumluluk sağlayan ince başlatıcı
 - `tests/`: Küçük ve deterministik FTS5 testleri
-- `docs/DATA_PROVENANCE.md`: Veri kaynağı, lisans ve checksum yayınlama kapısı
 - `.gitignore`: Büyük veri, veritabanı, arşiv ve önbellek dosyalarını Git dışında tutar
 
 ## Lisans Notu
 
-Kod [MIT Lisansı](LICENSE) ile sunulur. Depoda Wikipedia verisi veya hazır veritabanı bulunmaz. Wikipedia kaynaklı içerikler kendi lisans koşullarına tabidir; özellikle atıf ve paylaşım koşulları için veri setinin Hugging Face sayfasını ve ilgili Wikipedia lisansını inceleyin. İndirilen veri setinin sürümünü ve checksum değerini kullanmadan önce doğrulayın.
+Kod [MIT Lisansı](LICENSE) ile sunulur. Depoda Wikipedia verisi veya hazır veritabanı bulunmaz; Türkçe Wikipedia kaynaklı içerikler CC BY-SA lisansına tabidir.
