@@ -22,9 +22,10 @@ def _parser() -> argparse.ArgumentParser:
 
 def _open_database(args: argparse.Namespace) -> sqlite3.Connection | None:
     if args.build or not args.database.is_file():
-        return veritabani_kur(
+        result = veritabani_kur(
             str(args.source), str(args.database), max_satir=args.max_records
         )
+        return result if isinstance(result, sqlite3.Connection) else None
     try:
         return sqlite3.connect(args.database)
     except sqlite3.Error as exc:
@@ -43,7 +44,7 @@ def _print_results(query: str, results: list[dict]) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     connection = _open_database(args)
-    if connection is None:
+    if not connection:
         return 2
     try:
         if args.query:

@@ -1,6 +1,7 @@
 import sqlite3
+from pathlib import Path
 
-from wikipedia_fts5 import arama_terimlerini_ayikla, esnek_arama, wiki_metni_sadelestir
+from wikipedia_fts5 import arama_terimlerini_ayikla, cli, esnek_arama, wiki_metni_sadelestir
 
 
 def database() -> sqlite3.Connection:
@@ -79,3 +80,16 @@ def test_search_does_not_transfer_entire_large_articles() -> None:
         assert esnek_arama(LimitedConnection(), "İstanbul", limit=4)
     finally:
         connection.close()
+
+
+def test_cli_returns_exit_code_2_when_build_fails(tmp_path: Path) -> None:
+    exit_code = cli.main(
+        [
+            "--database",
+            str(tmp_path / "missing.db"),
+            "--source",
+            str(tmp_path / "missing.txt"),
+            "İstanbul",
+        ]
+    )
+    assert exit_code == 2
